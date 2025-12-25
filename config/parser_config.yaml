@@ -1,0 +1,78 @@
+default: libpostal
+
+countries:
+  US:
+    parser: us
+  IN:
+    parser: in
+
+  CA:
+    parser: libpostal
+
+  GB:
+    parser: libpostal
+  FR:
+    parser: libpostal
+  DE:
+    parser: libpostal
+  ES:
+    parser: libpostal
+  IT:
+    parser: libpostal
+  NL:
+    parser: libpostal
+  BE:
+    parser: libpostal
+  CH:
+    parser: libpostal
+  AT:
+    parser: libpostal
+  SE:
+    parser: libpostal
+  NO:
+    parser: libpostal
+  DK:
+    parser: libpostal
+  FI:
+    parser: libpostal
+  PL:
+    parser: libpostal
+
+  SG:
+    parser: libpostal
+  HK:
+    parser: libpostal
+  CN:
+    parser: libpostal
+  JP:
+    parser: libpostal
+  AU:
+    parser: libpostal
+  NZ:
+    parser: libpostal
+
+  AE:
+    parser: libpostal
+  SA:
+    parser: libpostal
+  QA:
+    parser: libpostal
+  KW:
+    parser: libpostal
+  OM:
+    parser: libpostal
+  BH:
+    parser: libpostal
+
+  BR:
+    parser: libpostal
+  AR:
+    parser: libpostal
+  MX:
+    parser: libpostal
+  CO:
+    parser: libpostal
+  CL:
+    parser: libpostal
+  PE:
+    parser: libpostal

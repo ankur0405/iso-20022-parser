@@ -1,0 +1,93 @@
+# config/iso20022_rules.yaml
+
+# -------------------------------------------------------------------
+# 1. GLOBAL DEFAULTS (The Fallback)
+# -------------------------------------------------------------------
+# If a country is not defined below, it ONLY gets these rules.
+default:
+  required:
+    - TwnNm             # City/Town is always needed
+    - Ctry              # Country code is always needed
+    - StrtNm_or_PstBx   # At least one address line or PO Box
+  recommended:
+    - PstCd
+
+# -------------------------------------------------------------------
+# 2. RULE GROUPS (Clusters)
+# -------------------------------------------------------------------
+# Define common patterns here to avoid typing them 50 times.
+groups:
+  # Pattern A: Federal Nations (States/Provinces are MANDATORY)
+  # Examples: US, Canada, India, Australia, Mexico, Brazil
+  federal_structure:
+    required:
+      - CtrySubDvsn     # State/Province
+      - PstCd           # Postal Code almost always required here
+
+  # Pattern B: City-States / Small Nations (No State required)
+  # Examples: Singapore, Hong Kong, Kuwait, Bahrain
+  city_state:
+    required:
+      - PstCd
+    # explicitly explicitly exclude state if you want, or just don't list it
+
+  # Pattern C: Strict European (Postal Code Mandatory)
+  # Examples: UK, France, Germany
+  euro_standard:
+    required:
+      - PstCd
+
+# -------------------------------------------------------------------
+# 3. COUNTRY MAPPING
+# -------------------------------------------------------------------
+# Map a country code to a Group OR specific rules.
+countries:
+  # --- GROUP A: Federal Countries ---
+  US:
+    use_group: federal_structure
+    required: [BldgNb]  # US specifically adds Building Number on top of group
+  
+  IN:
+    use_group: federal_structure
+  
+  AU:
+    use_group: federal_structure
+  
+  CA:
+    use_group: federal_structure
+  
+  MX:
+    use_group: federal_structure
+  
+  BR:
+    use_group: federal_structure
+
+  # --- GROUP B: City States ---
+  SG:
+    use_group: city_state
+  
+  HK:
+    use_group: city_state
+    # HK often doesn't even use Postal Codes, but usually standard is to allow empty
+  
+  KW:
+    use_group: city_state
+
+  # --- GROUP C: Europe / Postal Strict ---
+  GB:
+    use_group: euro_standard
+  
+  FR:
+    use_group: euro_standard
+  
+  DE:
+    use_group: euro_standard
+
+  # --- UNIQUE CASES (No Group) ---
+  # UAE: Mandatory PO Box, No Zip, No State
+  AE:
+    required:
+      - PstBx
+      - TwnNm
+      - Ctry
+    # We override global 'StrtNm_or_PstBx' logic effectively by demanding PstBx

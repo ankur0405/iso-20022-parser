@@ -1,0 +1,10 @@
+# .dockerignore
+__pycache__
+*.pyc
+*.sh
+.env
+.git
+.DS_Store
+venv/
+ai39/
+iso_parser/

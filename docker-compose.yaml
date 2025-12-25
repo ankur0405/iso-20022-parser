@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  address-parser-app:
+    build: .
+    container_name: iso20022_parser
+    ports:
+      - "8501:8501"
+    
+    # --- CHANGE 1: COMMENT OUT OR DELETE THIS SECTION ---
+    # volumes:
+    #   - ./:/app
+    
+    # --- CHANGE 2: HARDCODE KEY (Just for now to get it working) ---
+    environment:
+      - GOOGLE_API_KEY=${GEMINI_API_KEY}
+      - PYTHONUNBUFFERED=1
